@@ -86,7 +86,8 @@ void initialize()
             distLine(5, "R", rightDistance);
             pros::delay(10); // delay to save resources. DO NOT REMOVE
 
-            displayVEXSelection();
+            if (useVexAutons) displayVEXSelection();
+            else displayRECFSelection();
 
             // pros::lcd::print(6, "dist rst: opctl B/Dpad/Y");
             // pros::lcd::print(7, "raw in, obj sz");
@@ -134,8 +135,15 @@ void autonomous()
     right_motors.set_brake_mode(MOTOR_BRAKE_HOLD);
     claw.set_value(true);
 
-    chassis.setPose(0, -65, 270);
-    runVexAuton();
+    if (useVexAutons)
+    {
+        chassis.setPose(0, -65, 270);
+        runVexAuton();
+    }
+    else
+    {
+        runRecfAuton();
+    }
 }
 
 /**
@@ -256,7 +264,7 @@ void opcontrol()
             delay(200);
             if (wasOpen) {
                 // closing on a game piece: lift the cascade ~60 degrees
-                casGoTo(casLTop.get_position() + 420);
+                casGoTo(casLTop.get_position() + 300);
                 cascadeAuto = true;
             }
         }

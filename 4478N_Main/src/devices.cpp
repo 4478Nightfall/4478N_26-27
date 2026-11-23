@@ -27,7 +27,7 @@ pros::Motor casRTop(-9, pros::MotorGearset::green);
 pros::Motor casRBottom(10, pros::MotorGearset::green);
 
 int casDownVal = 10;
-int casUpVal = 3200; // top limit (degrees) for casLTop
+int casUpVal = 3450; // top limit (degrees) for casLTop
 
 // pneumatic claw on the cascade
 pros::adi::Port claw('E', E_ADI_DIGITAL_OUT);
@@ -37,7 +37,7 @@ pros::Rotation autonSelector(18);
 pros::Rotation hTracker(17);
 pros::Imu imu1(15);
 
-pros::Distance frontDistanceSensor(16);
+pros::Distance frontDistanceSensor(17);
 pros::Distance backDistance(20);
 pros::Distance leftDistanceSensor(19);
 pros::Distance rightDistanceSensor(11);

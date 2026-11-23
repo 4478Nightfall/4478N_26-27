@@ -11,12 +11,12 @@ using namespace lemlib;
 // body +x right +y fwd. calcs figure which wall youre facing and snap x or y
 
 // sensor to center along each face (in) -- should match header constants
-double frontOffset = 2.5;
+double frontOffset = 4;
 double backOffset = 0;
 double leftOffset = 6;
 double rightOffset = 6;
 // *EdgeOffsets: along bumper (F/B + = right +x, L/R + = forward +y). Cardinal*sin(d) added to perp distance after perpAlongNormal.
-double frontEdgeOffset = 0;
+double frontEdgeOffset = -5;
 double backEdgeOffset = -4;
 double leftEdgeOffset = 1;
 double rightEdgeOffset = -2;
