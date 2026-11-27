@@ -21,35 +21,108 @@ using namespace lemlib;
 
 
 void vexSkills(){
-    allianceClose3Pin();
+    closeClaw();
+    chassis.setPose(0,0,-90);
+    drivePID(-18,100,700);
+    casGoTo(800);
+    chassis.turnToHeading(180,600,{},false);
+    resetOdom(false,true,false,true);
+    chassis.moveToPose(-49,30,180,800,{.minSpeed = 80},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(400);
+    delay(200);
+    openClaw(); //score preload
+    delay(400);
+    chassis.turnToHeading(173,400);
+    drivePID(-30,100,1050);
+    casGoTo(0);
+    chassis.turnToHeading(-86,600);
+    drivePID(27,100,1050);
+    closeClaw();
+    casGoTo(1300);
+    drivePID(-17,100,700);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-49,30,180,1100,{.minSpeed = 80},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(600);
+    delay(200);
+    openClaw(); //score first matchload
+    chassis.turnToHeading(180,300,{},false);
+    drivePID(-28,100,800);
+    casGoTo(0);
+    chassis.turnToHeading(270,600,{},false);
+    resetOdom(false,false,false,true);
+    chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
+    chassis.moveToPose(-67,62,270,800,{},false);
+    closeClaw();
+    casGoTo(1900);
+    drivePID(-17 ,100,700);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-49,30,180,1100,{.minSpeed = 80},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(1300);
+    delay(400);
+    openClaw(); //score 2nd matchload
+    chassis.turnToHeading(180,300,{},false);
+    drivePID(-28,100,800);
+    casGoTo(0);
+    chassis.turnToHeading(-90,600,{},false);
+    resetOdom(false,false,false,true);
+    chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
+    chassis.moveToPose(-67,62,270,800,{},false);
+    closeClaw();
+    casGoTo(2300);
+    drivePID(-17 ,100,700);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-49,30,180,1100,{.minSpeed = 80},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(1600);
+    delay(400);
+    openClaw(); //score 3rd matchload
+    chassis.turnToHeading(180,300,{},false);
+    drivePID(-28,100,800);
+    casGoTo(0);
+    chassis.turnToHeading(-90,600,{},false);
+    resetOdom(false,false,false,true);
+    chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
+    chassis.moveToPose(-67,62,270,800,{},false);
+    closeClaw(); //grab pin for other side
+    chassis.setPose(-68,62,chassis.getPose().theta);
+    chassis.moveToPoint(-7,-14,1600,{.forwards = false},false);
+    chassis.moveToPose(-65,0,90,2400,{.forwards = false, .minSpeed = 90},false);
+    drivePID(5,100,300);
+    drivePID(-500,100,300);//togglez
+
 }
 
 void allianceCloseAlleys(){
     closeClaw();
     chassis.setPose(-65,0,90);
     drivePID(-500,100,300);//toggle
-    drivePID(4,100,200);
+    drivePID(5,100,300);
     drivePID(-500,100,300);//toggle
     chassis.setPose(-65,0,chassis.getPose().theta);
-    casGoTo(800);
-    chassis.moveToPose(-51,-22,160,1300,{.minSpeed = 90},false); //score preload
+    casGoTo(600);
+    chassis.moveToPose(-51,-25,160,1200,{.minSpeed = 90},false); //score preload
     drivePIDAsync(10,30,500);
-    casGoTo(0);
+    casGoTo(0); 
     delay(200);
     openClaw();
     drivePID(-9,100,650);
     casGoTo(0);
-    chassis.turnToHeading(218,800);
-    drivePID(14,100,1000);
-    chassis.swingToHeading(-90,DriveSide::RIGHT,700,{},false);
+    chassis.turnToHeading(218,600);
+    drivePID(13,100,1200);
+    chassis.swingToHeading(-90,DriveSide::RIGHT,600,{},false);
     closeClaw();
-    left_motors.move(-70);
+    left_motors.move(-100);
     delay(300);
     casGoTo(1600);
-    chassis.turnToHeading(0,700);
-    resetOdom(false,true,true,false);
-    chassis.setPose(-59,chassis.getPose().y,chassis.getPose().theta);
-    chassis.moveToPose(-49,23,30,1400,{},false); //score preload
+    chassis.swingToHeading(0,DriveSide::LEFT,300,{},false);
+    chassis.turnToHeading(0,500);
+    delay(100);
+    chassis.setPose(-59,-25,chassis.getPose().theta);
+    delay(100);
+    chassis.moveToPose(-50,20,25,1000,{},false); //score preload
     drivePIDAsync(10,30,500);
     casGoTo(600);
     delay(200);
@@ -57,30 +130,33 @@ void allianceCloseAlleys(){
     delay(100);
     drivePID(-10,100,650);
     casGoTo(0);
-    chassis.turnToHeading(320,700);
-    drivePID(10,100,1200);
-    chassis.swingToHeading(-90,DriveSide::LEFT,800,{},false);
+    chassis.turnToHeading(320,600);
+    drivePID(14,100,1200);
+    chassis.swingToHeading(-90,DriveSide::LEFT,600,{},false);
+    drivePID(200,100,200);
     closeClaw();
-    right_motors.move(-70);
+    right_motors.move(-100);
     delay(300);
     casGoTo(1400);
-    chassis.turnToHeading(180,700);
-    resetOdom(false,true,false,true);
-    chassis.setPose(-59,chassis.getPose().y,chassis.getPose().theta);
-    chassis.moveToPose(-30,-23,160,1400,{},false); //score preload
+    chassis.swingToHeading(180,DriveSide::RIGHT,300,{},false);
+    chassis.turnToHeading(180,500);
+    chassis.setPose(-59,25,chassis.getPose().theta);
+    chassis.moveToPose(-49,-10,160,1000,{},false); //score preload
     drivePIDAsync(10,30,1000);
     casGoTo(600);
     delay(200);
     openClaw();
     delay(100);
     drivePID(-11,100,650);
+    drivePID(-11,100,650);
+    casGoTo(0);
     resetOdom(false,false,false,true);
     chassis.setPose(chassis.getPose().x,2,chassis.getPose().theta);
-    chassis.moveToPose(-18.5,-18.5,120,2000,{.maxSpeed = 60,.minSpeed = 60, .earlyExitRange = 10},true);
+    chassis.moveToPose(-21,-17,120,1000,{.maxSpeed = 80,.minSpeed = 70, .earlyExitRange = 10},true);
     delay(700);
     closeClaw();
     casGoTo(1400);
-    chassis.moveToPose(-23,-43,160,700,{},false);
+    // chassis.moveToPose(-23,-43,160,700,{},false);
     casGoTo(600);
     delay(200);
     openClaw();
@@ -90,42 +166,39 @@ void allianceCloseAlleys(){
 
 void allianceClose3Pin(){
     closeClaw();
-    chassis.setPose(-64,0,90);
+    chassis.setPose(-65,0,90);
     drivePID(-500,100,300);//toggle
-    drivePID(4,100,200);
+    drivePID(5,100,300);
     drivePID(-500,100,300);//toggle
-    chassis.setPose(-60,0,chassis.getPose().theta);
-    casGoTo(800);
-    chassis.moveToPose(-45,-27,160,1500,{},false); //score preload
+    chassis.setPose(-65,0,chassis.getPose().theta);
+    casGoTo(600);
+    chassis.moveToPose(-51,-27,160,1200,{.minSpeed = 90},false); //score preload
     drivePIDAsync(10,30,500);
-    casGoTo(0);
+    casGoTo(0); 
     delay(200);
     openClaw();
     drivePID(-11,100,650);
     resetOdom(false,false,false,true);
     chassis.setPose(chassis.getPose().x,2,chassis.getPose().theta);
-    chassis.moveToPose(-18.5,-18.5,120,2000,{.maxSpeed = 60},true);
-    delay(300);
-    autoClamp(150);
-    delay(300);
+    chassis.moveToPose(-31,-8,120,1200,{.maxSpeed = 80},false);
+    closeClaw();
     casGoTo(1400);
     chassis.moveToPose(-80,-18,-90,1150,{},false);
     drivePIDAsync(10,30,500);
-    casGoTo(301);
+    casGoTo(600);
     delay(400);
     openClaw();
     drivePID(-10,100,800);
     resetOdom(false,false,true,false);
     chassis.setPose(-26,chassis.getPose().y,chassis.getPose().theta);
     casGoTo(0);
-    chassis.moveToPose(-45,-55,210,1600,{.maxSpeed = 60},true);
-    autoClamp(200);
-    delay(300);
+    chassis.moveToPose(-39,-47,210,1400,{.maxSpeed = 60},false);
+    closeClaw();
     casGoTo(2000);
     chassis.turnToHeading(0,800);
     resetOdom(false,true,false,false);
     chassis.setPose(-47,chassis.getPose().y, chassis.getPose().theta);    
-    chassis.moveToPose(-62,-30,15,1500,{},false);
+    chassis.moveToPose(-62,-60,0,500,{},false);
     drivePIDAsync(10,30,500);
     casGoTo(1400);
     delay(300);

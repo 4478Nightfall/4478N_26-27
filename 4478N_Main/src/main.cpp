@@ -4,7 +4,6 @@
 #include "devices.h"
 #include "vexAuton.h"
 #include "recfAuton.h"
-#include "recfAutonSelector.h"
 #include "vexAutonSelector.h"
 #include "moveFunctions.h"
 #include "PIDtuner.h"
@@ -14,9 +13,6 @@
 #include <cstdint>
 using namespace pros;
 using namespace lemlib;
-
-// true = VEX autons, false = RECF autons
-const bool useVexAutons = false;
 
 // ---------- auton selector (rotation sensor), shared by RECF and VEX selectors ----------
 int getAutonSelection(int numAutons)
@@ -67,27 +63,7 @@ void initialize()
             // const Pose lem = chassis.getPose();
             pros::lcd::print(0, "LEM %5.1f %5.1f h%4.0f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
 
-            auto distLine = [&](int line, const char* tag, Distance* dev) {
-                if (dev == nullptr) {
-                    pros::lcd::print(line, "%s --- no dev", tag);
-                    return;
-                }
-                const std::int32_t mm = dev->get();
-                const int sz = dev->get_object_size();
-                if (mm >= 0) {
-                    pros::lcd::print(line, "%s %5.1fin s%3d", tag, static_cast<double>(mm) / 25.4, sz);
-                } else {
-                    pros::lcd::print(line, "%s ---- s%3d", tag, sz);
-                }
-            };
-            distLine(2, "F", frontDistance);
-            distLine(3, "B", backDistancePtr);
-            distLine(4, "L", leftDistance);
-            distLine(5, "R", rightDistance);
-            pros::delay(10); // delay to save resources. DO NOT REMOVE
-
-            if (useVexAutons) displayVEXSelection();
-            else displayRECFSelection();
+            displayVEXSelection();
 
             // pros::lcd::print(6, "dist rst: opctl B/Dpad/Y");
             // pros::lcd::print(7, "raw in, obj sz");
@@ -135,15 +111,8 @@ void autonomous()
     right_motors.set_brake_mode(MOTOR_BRAKE_HOLD);
     claw.set_value(true);
 
-    if (useVexAutons)
-    {
-        chassis.setPose(0, -65, 270);
-        runVexAuton();
-    }
-    else
-    {
-        runRecfAuton();
-    }
+    chassis.setPose(0, -65, 270);
+    runVexAuton();
 }
 
 /**
