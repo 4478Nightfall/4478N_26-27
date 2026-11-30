@@ -108,10 +108,10 @@ void closeAlleys(){
     casGoTo(0); 
     delay(200);
     openClaw();
-    drivePID(-9,100,650);
+    drivePID(-8,100,650);
     casGoTo(0);
-    chassis.turnToHeading(221,550);
-    drivePID(13,100,1200);
+    chassis.turnToHeading(223,550);
+    drivePID(11,100,1200);
     chassis.swingToHeading(-90,DriveSide::RIGHT,500,{},false);
     closeClaw();
     drivePID(200,100,200);
@@ -125,14 +125,14 @@ void closeAlleys(){
     delay(100);
     chassis.moveToPose(-50.5,17,25,1100,{},false); //score preload
     drivePIDAsync(10,30,500);
-    casGoTo(950);
+    casGoTo(1050);
     delay(300);
     openClaw();
     delay(300);
     drivePID(-9,100,550);
     casGoTo(0);
-    chassis.turnToHeading(310,550);
-    drivePID(14.5,100,1200);
+    chassis.turnToHeading(308,550);
+    drivePID(15,100,1200);
     chassis.swingToHeading(-90,DriveSide::LEFT,500,{},false);
     closeClaw();
     drivePID(200,100,200);
