@@ -6,11 +6,12 @@ using namespace pros;
 
 // test / tuning routines
 extern void dataloggingRoute();
-extern void accelDecelTest();
 extern void PIDtuning();
 
 // match routines
 extern void vexSkills();
-extern void allianceCloseAlleys();
-extern void allianceClose3Pin();
+extern void closeAlleys();
+extern void close3Pin();
+extern void farAlleys();
+extern void far3Pin();
 #endif

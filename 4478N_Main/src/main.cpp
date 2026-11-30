@@ -183,10 +183,10 @@ void opcontrol()
                 casRTop.brake();
                 casRBottom.brake();
             } else {
-                casLTop.move(127);
-                casLBottom.move(127);
-                casRTop.move(127);
-                casRBottom.move(127);
+                casLTop.move(200);
+                casLBottom.move(200);
+                casRTop.move(200);
+                casRBottom.move(200);
             }
         }
         else if (controller.get_digital(E_CONTROLLER_DIGITAL_L2))
@@ -197,10 +197,10 @@ void opcontrol()
                 casRTop.brake();
                 casRBottom.brake();
             } else {
-                casLTop.move(-127);
-                casLBottom.move(-127);
-                casRTop.move(-127);
-                casRBottom.move(-127);
+                casLTop.move(-200);
+                casLBottom.move(-200);
+                casRTop.move(-200);
+                casRBottom.move(-200);
             }
         }
         else if (controller.get_digital(E_CONTROLLER_DIGITAL_DOWN))

@@ -95,76 +95,77 @@ void vexSkills(){
 
 }
 
-void allianceCloseAlleys(){
+void closeAlleys(){
     closeClaw();
     chassis.setPose(-65,0,90);
     drivePID(-500,100,300);//toggle
-    drivePID(5,100,300);
+    drivePID(5,100,200);
     drivePID(-500,100,300);//toggle
     chassis.setPose(-65,0,chassis.getPose().theta);
     casGoTo(600);
-    chassis.moveToPose(-51,-25,160,1200,{.minSpeed = 90},false); //score preload
+    chassis.moveToPose(-53,-20,160,1200,{},false); //score preload
     drivePIDAsync(10,30,500);
     casGoTo(0); 
     delay(200);
     openClaw();
     drivePID(-9,100,650);
     casGoTo(0);
-    chassis.turnToHeading(218,600);
+    chassis.turnToHeading(221,600);
     drivePID(13,100,1200);
-    chassis.swingToHeading(-90,DriveSide::RIGHT,600,{},false);
+    chassis.swingToHeading(-90,DriveSide::RIGHT,500,{},false);
     closeClaw();
-    left_motors.move(-100);
-    delay(300);
-    casGoTo(1600);
+    drivePID(200,100,200);
+    left_motors.move(-200);
+    delay(350);
+    casGoTo(1300);
     chassis.swingToHeading(0,DriveSide::LEFT,300,{},false);
     chassis.turnToHeading(0,500);
     delay(100);
     chassis.setPose(-59,-25,chassis.getPose().theta);
     delay(100);
-    chassis.moveToPose(-50,20,25,1000,{},false); //score preload
+    chassis.moveToPose(-50.5,17,25,1100,{},false); //score preload
     drivePIDAsync(10,30,500);
-    casGoTo(600);
-    delay(200);
-    openClaw();
-    delay(100);
-    drivePID(-10,100,650);
-    casGoTo(0);
-    chassis.turnToHeading(320,600);
-    drivePID(14,100,1200);
-    chassis.swingToHeading(-90,DriveSide::LEFT,600,{},false);
-    drivePID(200,100,200);
-    closeClaw();
-    right_motors.move(-100);
+    casGoTo(950);
     delay(300);
-    casGoTo(1400);
+    openClaw();
+    delay(300);
+    drivePID(-9,100,650);
+    casGoTo(0);
+    chassis.turnToHeading(310,600);
+    drivePID(14.5,100,1200);
+    chassis.swingToHeading(-90,DriveSide::LEFT,500,{},false);
+    closeClaw();
+    drivePID(200,100,200);
+    right_motors.move(-200);
+    delay(350);
+    casGoTo(1200);
     chassis.swingToHeading(180,DriveSide::RIGHT,300,{},false);
     chassis.turnToHeading(180,500);
     chassis.setPose(-59,25,chassis.getPose().theta);
-    chassis.moveToPose(-49,-10,160,1000,{},false); //score preload
-    drivePIDAsync(10,30,1000);
-    casGoTo(600);
-    delay(200);
+    chassis.moveToPose(-48,-8,160,1000,{},false); //score preload
+    drivePIDAsync(10,30,500);
+    casGoTo(900);
+    delay(300);
     openClaw();
     delay(100);
-    drivePID(-11,100,650);
     drivePID(-11,100,650);
     casGoTo(0);
     resetOdom(false,false,false,true);
     chassis.setPose(chassis.getPose().x,2,chassis.getPose().theta);
-    chassis.moveToPose(-21,-17,120,1000,{.maxSpeed = 80,.minSpeed = 70, .earlyExitRange = 10},true);
-    delay(700);
+    chassis.moveToPose(-21,-17,120,1000,{.maxSpeed = 80,.minSpeed = 70, .earlyExitRange = 13},true);
+    delay(1000);
     closeClaw();
+    chassis.cancelAllMotions();
     casGoTo(1400);
-    // chassis.moveToPose(-23,-43,160,700,{},false);
-    casGoTo(600);
+    chassis.moveToPose(-23,-43,160,700,{},false);
+    casGoTo(800);
     delay(200);
     openClaw();
     delay(100);
 
 }
 
-void allianceClose3Pin(){
+void close3Pin(){
     closeClaw();
     chassis.setPose(-65,0,90);
     drivePID(-500,100,300);//toggle
@@ -205,33 +206,20 @@ void allianceClose3Pin(){
     openClaw();
 }
 
+void farAlleys(){
+    
+}
+
+void far3Pin(){
+
+}
+
 void dataloggingRoute(){
     startDatalogging();
     chassis.setPose(0,0,0);
     drivePID(48,100,2000);
     drivePID(-48,100,2000);
     stopDatalogging();
-}
-
-// measures real accel + decel: full-speed velocity command for 2s, then brake hold.
-// needs ~10-12ft of clear runway. read the fast datalog csv afterwards
-void accelDecelTest(){
-    startFastDatalogging();
-    pros::delay(200); // rest baseline
-
-    datalogMarker = 1;
-    left_motors.move_velocity(600);
-    right_motors.move_velocity(600);
-    pros::delay(1200);
-
-    datalogMarker = 2;
-    left_motors.set_brake_mode(MOTOR_BRAKE_HOLD);
-    right_motors.set_brake_mode(MOTOR_BRAKE_HOLD);
-    left_motors.brake();
-    right_motors.brake();
-    pros::delay(1000); // capture the whole stop
-
-    stopFastDatalogging();
 }
 
 void PIDtuning(){
