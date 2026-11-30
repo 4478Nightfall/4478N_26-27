@@ -110,7 +110,7 @@ void closeAlleys(){
     openClaw();
     drivePID(-9,100,650);
     casGoTo(0);
-    chassis.turnToHeading(221,600);
+    chassis.turnToHeading(221,550);
     drivePID(13,100,1200);
     chassis.swingToHeading(-90,DriveSide::RIGHT,500,{},false);
     closeClaw();
@@ -129,9 +129,9 @@ void closeAlleys(){
     delay(300);
     openClaw();
     delay(300);
-    drivePID(-9,100,650);
+    drivePID(-9,100,550);
     casGoTo(0);
-    chassis.turnToHeading(310,600);
+    chassis.turnToHeading(310,550);
     drivePID(14.5,100,1200);
     chassis.swingToHeading(-90,DriveSide::LEFT,500,{},false);
     closeClaw();
