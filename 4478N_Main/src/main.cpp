@@ -45,7 +45,6 @@ void initialize()
     casLTop.tare_position(); // cascade starts fully down = 0
     casLBottom.tare_position();
     casRTop.tare_position();
-    casRBottom.tare_position();
 
     // Add a small delay to ensure solenoid has time to respond
     pros::delay(100);
@@ -144,7 +143,6 @@ void opcontrol()
         casLTop.set_brake_mode(MOTOR_BRAKE_HOLD);
         casLBottom.set_brake_mode(MOTOR_BRAKE_HOLD);
         casRTop.set_brake_mode(MOTOR_BRAKE_HOLD);
-        casRBottom.set_brake_mode(MOTOR_BRAKE_HOLD);
         right_motors.set_brake_mode(MOTOR_BRAKE_COAST); // Coast for smoother drive
         left_motors.set_brake_mode(MOTOR_BRAKE_COAST);
 
@@ -181,12 +179,10 @@ void opcontrol()
                 casLTop.brake();
                 casLBottom.brake();
                 casRTop.brake();
-                casRBottom.brake();
             } else {
-                casLTop.move(200);
-                casLBottom.move(200);
-                casRTop.move(200);
-                casRBottom.move(200);
+                casLTop.move(127);
+                casLBottom.move(127);
+                casRTop.move(127);
             }
         }
         else if (controller.get_digital(E_CONTROLLER_DIGITAL_L2))
@@ -195,12 +191,10 @@ void opcontrol()
                 casLTop.brake();
                 casLBottom.brake();
                 casRTop.brake();
-                casRBottom.brake();
             } else {
-                casLTop.move(-200);
-                casLBottom.move(-200);
-                casRTop.move(-200);
-                casRBottom.move(-200);
+                casLTop.move(-127);
+                casLBottom.move(-127);
+                casRTop.move(-127);
             }
         }
         else if (controller.get_digital(E_CONTROLLER_DIGITAL_DOWN))
@@ -209,12 +203,10 @@ void opcontrol()
                 casLTop.brake();
                 casLBottom.brake();
                 casRTop.brake();
-                casRBottom.brake();
             } else {
                 casLTop.move(-20);
                 casLBottom.move(-20);
                 casRTop.move(-20);
-                casRBottom.move(-20);
             }
         }
         else
@@ -222,7 +214,6 @@ void opcontrol()
             casLTop.brake();
             casLBottom.brake();
             casRTop.brake();
-            casRBottom.brake();
         }
 
         // claw: A toggles, R1 opens, and it closes by itself when something is close

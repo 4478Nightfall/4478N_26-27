@@ -207,7 +207,71 @@ void close3Pin(){
 }
 
 void farAlleys(){
-    
+    closeClaw();
+    chassis.setPose(0,-65,0);
+    drivePID(-500,100,300);//toggle
+    drivePID(5,100,200);
+    drivePID(-500,100,300);//toggle
+    chassis.setPose(0,-65,chassis.getPose().theta);
+    casGoTo(600);
+    chassis.moveToPose(-25,-57,-70,1400,{},false); //score preload
+    drivePIDAsync(10,30,500);
+    casGoTo(0); 
+    delay(200);
+    openClaw();
+    drivePID(-9,100,550);
+    casGoTo(0);
+    chassis.turnToHeading(230,550);
+    drivePID(9.5,100,1200);
+    chassis.swingToHeading(180,DriveSide::LEFT,500,{},false);
+    closeClaw();
+    drivePID(200,100,200);
+    chassis.swingToHeading(250,DriveSide::LEFT,400,{},false);
+    chassis.swingToHeading(90,DriveSide::RIGHT,500,{},false);
+    chassis.turnToHeading(90,500);
+    casGoTo(1300);
+    chassis.setPose(-25,-59,chassis.getPose().theta);
+    delay(100);
+    chassis.moveToPose(8,-53,70,1100,{},false); //score preload
+    drivePIDAsync(10,30,500);
+    casGoTo(1050);
+    delay(300);
+    openClaw();
+    delay(300);
+    drivePID(-9,100,550);
+    casGoTo(0);
+    chassis.turnToHeading(135,550);
+    drivePID(14,100,1200);
+    chassis.swingToHeading(180,DriveSide::RIGHT,500,{},false);
+    closeClaw();
+    drivePID(200,100,200);
+    left_motors.move(-200);
+    delay(350);
+    casGoTo(1200);
+    chassis.swingToHeading(-90,DriveSide::LEFT,300,{},false);
+    chassis.turnToHeading(-90,500);
+    chassis.setPose(25,-59,chassis.getPose().theta);
+    chassis.moveToPose(-8,-53,-70,1200,{},false); //score preload
+    drivePIDAsync(10,30,500);
+    casGoTo(900);
+    delay(300);
+    openClaw();
+    delay(100);
+    drivePID(-11,100,650);
+    casGoTo(0);
+    resetOdom(false,false,true,false);
+    chassis.setPose(-2,chassis.getPose().y,chassis.getPose().theta);
+    chassis.moveToPose(-23,-21,-30,1000,{.maxSpeed = 80,.minSpeed = 70, .earlyExitRange = 13},true);
+    delay(1000);
+    closeClaw();
+    chassis.cancelAllMotions();
+    casGoTo(1400);
+    chassis.moveToPose(-23,-43,160,700,{},false);
+    casGoTo(800);
+    delay(200);
+    openClaw();
+    delay(100);
+
 }
 
 void far3Pin(){
