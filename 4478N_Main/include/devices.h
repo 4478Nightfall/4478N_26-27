@@ -19,6 +19,7 @@ extern MotorGroup right_motors;
 extern Motor casLTop;
 extern Motor casLBottom;
 extern Motor casRTop;
+extern Motor casRBottom;
 extern int casDownVal;
 extern int casUpVal;
 extern Rotation autonSelector;

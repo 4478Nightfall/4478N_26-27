@@ -14,4 +14,5 @@ extern void closeAlleys();
 extern void close3Pin();
 extern void farAlleys();
 extern void far3Pin();
+extern void soloAWP();
 #endif

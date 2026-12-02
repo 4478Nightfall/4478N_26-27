@@ -24,6 +24,7 @@ pros::MotorGroup left_motors({-7, -8}, pros::MotorGearset::blue);
 pros::Motor casLTop(2, pros::MotorGearset::green);
 pros::Motor casLBottom(-1, pros::MotorGearset::green);
 pros::Motor casRTop(-9, pros::MotorGearset::green);
+pros::Motor casRBottom(10, pros::MotorGearset::green);
 
 int casDownVal = 10;
 int casUpVal = 3450; // top limit (degrees) for casLTop

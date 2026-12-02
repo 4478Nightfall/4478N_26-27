@@ -68,12 +68,15 @@ void pivot(bool wheels/*True Left spin, false, right spin*/, int direction /*1 =
 static const int casMaxRpm = 200; // green cartridge
 
 void casGoTo(double targetDeg) {
+    if (targetDeg > casUpVal) targetDeg = casUpVal; // never command past the top limit
     casLTop.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     casLBottom.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     casRTop.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    casRBottom.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     casLTop.move_absolute(targetDeg, casMaxRpm);
     casLBottom.move_absolute(targetDeg, casMaxRpm);
     casRTop.move_absolute(targetDeg, casMaxRpm);
+    casRBottom.move_absolute(targetDeg, casMaxRpm);
 }
 
 void releaseStack(int timeout){
@@ -82,9 +85,11 @@ void releaseStack(int timeout){
     casLTop.move(-127);
     casLBottom.move(-127);
     casRTop.move(-127);
+    casRBottom.move(-127);
     pros::delay(10);
     } 
     casRTop.brake();
+    casRBottom.brake();
     casLTop.brake();
     casLBottom.brake();
     openClaw();
