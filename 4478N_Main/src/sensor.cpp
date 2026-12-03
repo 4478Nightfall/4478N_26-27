@@ -87,7 +87,7 @@ void logData()
         std::fseek(file, 0, SEEK_END);
         if (std::ftell(file) == 0)
         {
-            std::fprintf(file, "timestamp,left_temp,left_vel,left_deg,left_voltage,left_current,left_power,left_torque,left_efficiency,right_temp,right_vel,right_deg,right_voltage,right_current,right_power,right_torque,right_efficiency,rotation_deg,autonSelector_deg,hTracker_deg,imu_heading,"
+            std::fprintf(file, "timestamp,left_temp,left_vel,left_deg,left_voltage,left_current,left_power,left_torque,left_efficiency,right_temp,right_vel,right_deg,right_voltage,right_current,right_power,right_torque,right_efficiency,rotation_deg,autonSelector_deg,imu_heading,"
                 "mfl_temp,mfl_vel,mfl_deg,mfl_voltage,mfl_current,mfl_power,mfl_torque,mfl_efficiency,mfl_overtemp,mfl_overcurrent,"
                 "mbl_temp,mbl_vel,mbl_deg,mbl_voltage,mbl_current,mbl_power,mbl_torque,mbl_efficiency,mbl_overtemp,mbl_overcurrent,"
                 "mfr_temp,mfr_vel,mfr_deg,mfr_voltage,mfr_current,mfr_power,mfr_torque,mfr_efficiency,mfr_overtemp,mfr_overcurrent,"
@@ -158,7 +158,6 @@ void logData()
     double rotationDeg = std::accumulate(positions, positions + 4, 0.0) / 4.0;
 
     double autonSelectorDeg = autonSelector.get_position() / 100.0;
-    double hTrackerDeg = hTracker.get_position() / 100.0;
     double imuHeading = imu1.get_heading();
 
     double mflTemp = mfl.get_temperature();
@@ -209,7 +208,7 @@ void logData()
     double imuPitch = imu1.get_pitch();
     double imuRoll = imu1.get_roll();
 
-    std::fprintf(file, "%d,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,"
+    std::fprintf(file, "%d,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,%f,"
         "%f,%f,%f,%f,%f,%f,%f,%f,%d,%d,"
         "%f,%f,%f,%f,%f,%f,%f,%f,%d,%d,"
         "%f,%f,%f,%f,%f,%f,%f,%f,%d,%d,"
@@ -234,7 +233,6 @@ void logData()
         rightEfficiency,
         rotationDeg,
         autonSelectorDeg,
-        hTrackerDeg,
         imuHeading,
         mflTemp,
         mflVel,

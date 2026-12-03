@@ -5,7 +5,7 @@
 using namespace pros;
 using namespace lemlib;
 
-const int numAutons = 7; // dial is split into 360/numAutons segments; 7 leaves a 3 degree sliver that maps past the last slot
+const int numAutons = 8; // dial is split into 360/numAutons segments (45 degrees each)
 
 // ---------- auton selector (rotation sensor) ----------
 void displayVEXSelection()
@@ -31,9 +31,12 @@ void displayVEXSelection()
         autonName = "Far 3 Pin";
         break;
     case 5:
-        autonName = "Datalogging Route";
+        autonName = "Solo AWP";
         break;
     case 6:
+        autonName = "Datalogging Route";
+        break;
+    case 7:
         autonName = "PID Tuning";
         break;
     default:
@@ -64,9 +67,12 @@ void runVexAuton()
         far3Pin();
         break;
     case 5:
-        dataloggingRoute();
+        soloAWP();
         break;
     case 6:
+        dataloggingRoute();
+        break;
+    case 7:
         PIDtuning();
         break;
     default:

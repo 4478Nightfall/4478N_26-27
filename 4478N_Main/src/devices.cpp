@@ -34,7 +34,6 @@ pros::adi::Port claw('E', E_ADI_DIGITAL_OUT);
 
 
 pros::Rotation autonSelector(18);
-pros::Rotation hTracker(17);
 pros::Imu imu1(15);
 
 pros::Distance frontDistanceSensor(17);
@@ -48,8 +47,6 @@ Distance* backDistancePtr = &backDistance;
 Distance* leftDistance = &leftDistanceSensor;
 Distance* rightDistance = &rightDistanceSensor;
 
-
-lemlib::TrackingWheel horizontal_tracking_wheel(&hTracker, lemlib::Omniwheel::NEW_2, -5.5);
 
 lemlib::Drivetrain drivetrain(&left_motors,
                               &right_motors,

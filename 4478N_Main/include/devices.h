@@ -23,7 +23,6 @@ extern Motor casRBottom;
 extern int casDownVal;
 extern int casUpVal;
 extern Rotation autonSelector;
-extern Rotation hTracker;
 
 extern Distance frontDistanceSensor;
 extern Distance backDistance;
@@ -43,7 +42,6 @@ extern pros::Motor mbr;
 extern pros::Motor mfl;
 extern pros::Motor mfr;
 extern adi::Port claw;
-// extern lemlib::TrackingWheel horizontal_tracking_wheel;
 extern lemlib::Drivetrain drivetrain;
 extern lemlib::OdomSensors sensors;
 extern lemlib::ControllerSettings lateral_controller;

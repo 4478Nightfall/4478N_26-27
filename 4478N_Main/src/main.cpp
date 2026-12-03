@@ -114,9 +114,7 @@ void autonomous()
     claw.set_value(true);
 
     // chassis.setPose(0, -65, 270);
-    // runVexAuton();
-
-    soloAWP();
+    runVexAuton(); // run the route picked on the selector dial
 }
 
 /**
@@ -142,7 +140,7 @@ void opcontrol()
     // true while a casGoTo move (claw lift or R1 return) is running; the motors hold the
     // target on their own, so the manual code below must not brake them
     bool cascadeAuto = false;
-    claw.set_value(false);
+    claw.set_value(true);
     while (true)
     {
         casLTop.set_brake_mode(MOTOR_BRAKE_HOLD);
@@ -180,7 +178,7 @@ void opcontrol()
         }
         else if (controller.get_digital(E_CONTROLLER_DIGITAL_L1))
         {
-            if (std::max({casLTop.get_position(), casLBottom.get_position(), casRTop.get_position(), casRBottom.get_position()}) >= casUpVal) {
+            if (casLTop.get_position() >= casUpVal) {
                 // top limit reached - stop everything, can't go farther up
                 casLTop.brake();
                 casLBottom.brake();
