@@ -109,8 +109,8 @@ void competition_initialize() {}
  */
 void autonomous()
 {
-    left_motors.set_brake_mode(MOTOR_BRAKE_HOLD);
-    right_motors.set_brake_mode(MOTOR_BRAKE_HOLD);
+    left_motors.set_brake_mode(MOTOR_BRAKE_COAST);
+    right_motors.set_brake_mode(MOTOR_BRAKE_COAST);
     claw.set_value(true);
 
     // chassis.setPose(0, -65, 270);
@@ -136,7 +136,7 @@ void opcontrol()
     pros::delay(100);
 
     // Main driver control loop
-    bool clawOpen = true;
+    bool clawOpen = false;
     // true while a casGoTo move (claw lift or R1 return) is running; the motors hold the
     // target on their own, so the manual code below must not brake them
     bool cascadeAuto = false;
@@ -184,7 +184,15 @@ void opcontrol()
                 casLBottom.brake();
                 casRTop.brake();
                 casRBottom.brake();
-            } else {
+            } 
+            else if(casLTop.get_position() >= casUpVal - 300) {
+                // near the top limit - slow down to avoid overshooting
+                casLTop.move(70);
+                casLBottom.move(70);
+                casRTop.move(70);
+                casRBottom.move(70);
+            }
+            else {
                 casLTop.move(127);
                 casLBottom.move(127);
                 casRTop.move(127);
