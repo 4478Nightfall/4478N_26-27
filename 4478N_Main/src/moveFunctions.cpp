@@ -85,10 +85,22 @@ void toggleSlow(double targetDeg) {
     casLBottom.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     casRTop.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     casRBottom.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-    casLTop.move_absolute(targetDeg, 90);
-    casLBottom.move_absolute(targetDeg, 90);
-    casRTop.move_absolute(targetDeg, 90);
-    casRBottom.move_absolute(targetDeg, 90);
+    casLTop.move_absolute(targetDeg, 100);
+    casLBottom.move_absolute(targetDeg, 100);
+    casRTop.move_absolute(targetDeg, 100);
+    casRBottom.move_absolute(targetDeg, 100);
+}
+
+void dropSlow(double targetDeg) {
+    if (targetDeg > casUpVal) targetDeg = casUpVal; // never command past the top limit
+    casLTop.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    casLBottom.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    casRTop.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    casRBottom.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    casLTop.move_absolute(targetDeg, 80);
+    casLBottom.move_absolute(targetDeg, 80);
+    casRTop.move_absolute(targetDeg, 80);
+    casRBottom.move_absolute(targetDeg, 80);
 }
 
 void releaseStack(int timeout){

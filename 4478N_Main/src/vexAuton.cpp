@@ -420,7 +420,7 @@ void farAlleys(){
     closeClaw();
     drivePID(200,100,200);
     chassis.swingToHeading(230,DriveSide::LEFT,300,{},false);
-    chassis.swingToHeading(90,DriveSide::RIGHT,400,{},false);
+    chassis.swingToHeading(90,DriveSide::RIGHT,500,{},false);
     chassis.turnToHeading(90,400,{},false); // block until settled so resetOdom sees heading ~90
     resetOdom(false,false,false,true);
     casGoTo(1300);
@@ -440,19 +440,19 @@ void farAlleys(){
     drivePID(200,100,200);
     left_motors.move(-200);
     delay(350);
-    chassis.swingToHeading(-90,DriveSide::LEFT,300,{},false);
+    chassis.swingToHeading(-90,DriveSide::LEFT,500,{},false);
     chassis.turnToHeading(-90,400,{},false);
     resetOdom(false,false,true,false);
-    casGoTo(1200);
+    casGoTo(2000);
     chassis.setPose(25,chassis.getPose().y,chassis.getPose().theta);
-    chassis.moveToPose(-10,-51,-70,1100,{},false); //score preload
+    chassis.moveToPose(-11,-31,-70,1200,{.minSpeed = 70, .earlyExitRange = 10},true); //score preload
+    chassis.moveToPose(-44,-27,-70,1600,{},false); //score preload
     drivePIDAsync(10,50,600);
-    casGoTo(700);
-    delay(300);
+    dropSlow(700);
+    delay(800);
     openClaw();
     delay(200);
-    drivePID(-11,100,650);
-    casGoTo(0);
+ 
     // resetOdom(false,false,true,false);
     // chassis.setPose(-2,chassis.getPose().y,chassis.getPose().theta);
     // chassis.moveToPose(-19,-27,-30,1200,{.maxSpeed = 80},false);
