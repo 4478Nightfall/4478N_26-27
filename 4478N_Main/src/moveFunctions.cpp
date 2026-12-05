@@ -79,6 +79,18 @@ void casGoTo(double targetDeg) {
     casRBottom.move_absolute(targetDeg, casMaxRpm);
 }
 
+void toggleSlow(double targetDeg) {
+    if (targetDeg > casUpVal) targetDeg = casUpVal; // never command past the top limit
+    casLTop.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    casLBottom.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    casRTop.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    casRBottom.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    casLTop.move_absolute(targetDeg, 90);
+    casLBottom.move_absolute(targetDeg, 90);
+    casRTop.move_absolute(targetDeg, 90);
+    casRBottom.move_absolute(targetDeg, 90);
+}
+
 void releaseStack(int timeout){
     uint32_t startTime = pros::millis();
     while (liftDistance.get() > 200 && pros::millis() - startTime < timeout){

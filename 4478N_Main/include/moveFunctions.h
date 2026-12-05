@@ -11,6 +11,7 @@ extern void setPose();
 extern void casGoTo(double targetDeg);
 extern void releaseStack(int timeout = 600);
 extern void stopCasAsync();
+extern void toggleSlow(double targetDeg);
 
 extern void openClaw();
 extern void closeClaw();
