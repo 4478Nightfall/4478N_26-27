@@ -138,5 +138,5 @@ void autoClamp(int dist){
 void closeClaw() { 
     claw.set_value(true);
     delay(200);
-    casGoTo(300);
+    casGoTo(260);
 }

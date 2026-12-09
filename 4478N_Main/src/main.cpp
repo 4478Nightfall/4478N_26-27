@@ -6,6 +6,7 @@
 #include "vexAuton.h"
 #include "distanceOdom.h"
 #include "recfAuton.h"
+#include "recfAutonSelector.h"
 #include "vexAutonSelector.h"
 #include "moveFunctions.h"
 #include "PIDtuner.h"
@@ -65,7 +66,10 @@ void initialize()
             // const Pose lem = chassis.getPose();
             pros::lcd::print(0, "LEM %5.1f %5.1f h%4.0f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
 
-            displayVEXSelection();
+            // accumulated IMU rotation (doesn't wrap at 360): 10 turns should read ~3600
+            pros::lcd::print(2, "rot %7.1f raw %7.1f", imu1.get_rotation(), imu1.get_raw_rotation());
+
+            displayRECFSelection();
 
             // pros::lcd::print(6, "dist rst: opctl B/Dpad/Y");
             // pros::lcd::print(7, "raw in, obj sz");
@@ -113,8 +117,8 @@ void autonomous()
     right_motors.set_brake_mode(MOTOR_BRAKE_COAST);
     claw.set_value(true);
 
-    // chassis.setPose(0, -65, 270);
-    runVexAuton(); // run the route picked on the selector dial
+    runRecfAuton(); // run the route picked on the selector dial
+    // PIDtuning();
 }
 
 /**

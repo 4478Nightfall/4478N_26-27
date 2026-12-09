@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <chrono>
 #include <numeric>
+#include <cmath>
 
 using namespace pros;
 using namespace lemlib;
@@ -35,7 +36,22 @@ extern Distance* backDistancePtr;
 extern Distance* leftDistance;
 extern Distance* rightDistance;
 
-extern Imu imu1;
+// IMU wrapper that applies a scale correction. pros::Imu::get_rotation()/get_heading() are virtual,
+// so LemLib (which holds a pros::Imu*) picks up the scaled values automatically.
+// Measured raw for 10 true turns (3600 deg): 3566.1, 3559.6, 3560 -> avg 3561.9 -> scale = 3600 / 3561.9
+class ScaledImu : public pros::Imu {
+public:
+    static constexpr double SCALE = 3600.0 / 3561.9;
+    using pros::Imu::Imu;
+    double get_rotation() const override { return pros::Imu::get_rotation() * SCALE; }
+    double get_heading() const override {
+        double h = std::fmod(pros::Imu::get_heading() * SCALE, 360.0);
+        return h < 0 ? h + 360.0 : h;
+    }
+    double get_raw_rotation() const { return pros::Imu::get_rotation(); }
+};
+
+extern ScaledImu imu1;
 
 extern pros::Motor mbl;
 extern pros::Motor mbr;

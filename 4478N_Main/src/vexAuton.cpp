@@ -486,8 +486,12 @@ void dataloggingRoute(){
 
 void PIDtuning(){
     chassis.setPose(0,0,0);
-    chassis.moveToPose(0,48,0,2000,{},false);
-    chassis.moveToPose(0,24,0,2000,{.forwards = false},false);
-    chassis.moveToPose(0,12,0,2000,{.forwards = false},false);
-    chassis.moveToPose(24,36,90,2000,{.horizontalDrift = 8, .lead = 0.5},false);
+    chassis.moveToPose(0,48,0,3000,{},false);
+    chassis.moveToPose(0,24,0,3000,{.forwards = false},false);
+    chassis.moveToPose(0,12,0,3000,{.forwards = false},false);
+    chassis.moveToPose(24,24,90,3000,{},false);
+    chassis.turnToHeading(180,2000,{},false);
+    chassis.turnToHeading(90,2000,{},false);
+    chassis.turnToHeading(45,2000,{},false);
+
 }

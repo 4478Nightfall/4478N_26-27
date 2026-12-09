@@ -34,7 +34,7 @@ pros::adi::Port claw('E', E_ADI_DIGITAL_OUT);
 
 
 pros::Rotation autonSelector(18);
-pros::Imu imu1(15);
+ScaledImu imu1(15);
 
 pros::Distance frontDistanceSensor(17);
 pros::Distance backDistance(20);
@@ -69,12 +69,12 @@ lemlib::ControllerSettings lateral_controller(19,
                                               1,
                                               100,
                                               3,
-                                              500,
-                                              20);
+                                              600,
+                                              40);
 
 lemlib::ControllerSettings angular_controller(6,
                                               0,
-                                              34,
+                                              33,
                                               0,
                                               1,
                                               100,
