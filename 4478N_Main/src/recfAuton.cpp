@@ -22,238 +22,172 @@ using namespace lemlib;
 void skillsNew(){
     closeClaw();
     chassis.setPose(0,0,-90);
-    drivePID(-17,100,700);
-    chassis.turnToHeading(0,800);
-    drivePIDAsync(40,100,1400);
-    casGoTo(600);
-    delay(1300);
-    drivePIDAsync(10,30,500);
+    drivePID(-14,100,700);
+    casGoTo(800);
+    chassis.turnToHeading(180,600,{},false);
+    resetOdom(false,true,false,true);
+    chassis.moveToPose(-50,30,180,800,{},false);
     casGoTo(0);
-    delay(300);
+    drivePIDAsync(10,50,500);
+    delay(200);
     openClaw(); //score preload
     delay(200);
-    chassis.turnToHeading(0,500,{},false);
-    drivePID(-32.5,100,1100);
-    chassis.turnToHeading(270,700,{},false);
-    resetOdom(false,false,true,false);
+    chassis.turnToHeading(180,400);
+    drivePID(-28,100,1150);
+    casGoTo(0);
+    chassis.turnToHeading(270,600,{},false);
+    resetOdom(false,false,false,true);
     chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
-    chassis.moveToPose(-67,-61,270,700,{.minSpeed = 100},false);
-    // closeClaw(); //pick up first matchload
-    // casGoTo(1250);
-    // drivePID(-17 ,100,700);
-    // resetOdom(true,false,true,false);
-    // chassis.moveToPose(-52.5,-31,0,1300,{.minSpeed = 80},false);
-    // drivePIDAsync(10,30,500);
-    // casGoTo(500);
-    // delay(200);
-    // openClaw(); //score 2nd pin
-    // chassis.turnToHeading(0,500,{},false);
-    // drivePID(-28,100,800);
-    // casGoTo(0);
-    // chassis.turnToHeading(270,700,{},false);
-    // resetOdom(false,false,true,false);
-    // chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
-    // chassis.moveToPose(-67,-61,270,700,{.minSpeed = 100},false);
-    // closeClaw(); //pick up 2nd matchload
-    // casGoTo(1700);
-    // drivePID(-17 ,100,700);
-    // resetOdom(true,false,true,false);
-    // chassis.moveToPose(-52.5,-31,0,1300,{},false);
-    // drivePIDAsync(10,30,500);
-    // casGoTo(1000);
-    // delay(400);
-    // openClaw(); //score 3rd pin
-    // chassis.turnToHeading(0,500,{},false);
-    // drivePID(-28,100,800);
-    // casGoTo(0);
-    // chassis.turnToHeading(-90,700,{},false);
-    // resetOdom(false,false,true,false);
-    // chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
-    // chassis.moveToPose(-67,-61,-90,700,{.minSpeed = 100},false);
-    // closeClaw(); //pick up 3rd matchload
-    // casGoTo(2500);
-    // drivePID(-17 ,100,700);
-    // resetOdom(true,false,true,false);
-    // chassis.moveToPose(-52.5,-31,0,1300,{},false);
-    // drivePIDAsync(10,30,500);
-    // casGoTo(1300);
-    // delay(400);
-    // openClaw(); //score 4th pin
-    // chassis.turnToHeading(0,500,{},false);
-    // drivePID(-28,100,800);
-    // casGoTo(0);
-    // chassis.turnToHeading(-90,700,{},false);
-    // resetOdom(false,false,true,false);
-    // chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
-    // chassis.moveToPose(-67,-61,-90,700,{.minSpeed = 100},false);
-
-
-    // closeClaw(); //pick up 4th matchload
-    // casGoTo(3000);
-    // drivePID(-17 ,100,700);
-    // resetOdom(true,false,true,false);
-    // chassis.moveToPose(-52.5,-30,0,1300,{},false);
-    // drivePIDAsync(10,30,500);
-    // casGoTo(2100);
-    // delay(400);
-    // openClaw(); //score 5th pin
-    // chassis.turnToHeading(0,500,{},false);
-    // drivePID(-28,100,800);
-    // casGoTo(0);
-    // chassis.turnToHeading(-90,700,{},false);
-    // resetOdom(true,false,true,false);
-    // chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
-    // chassis.moveToPose(-67,-62,-90,700,{.minSpeed = 80},false);
-    
-    // closeClaw(); //pick up 5th matchload
-    // casGoTo(3300);
-    // drivePID(-17 ,100,700);
-    // resetOdom(true,false,true,false);
-    // chassis.moveToPose(-52.5,-30,0,1300,{},false);
-    // drivePIDAsync(10,30,500);
-    // casGoTo(2600);
-    // delay(400);
-    // openClaw(); //score 5th pin
-    // chassis.turnToHeading(0,500,{},false);
-    // drivePID(-28,100,800);
-    // casGoTo(0);
-    // chassis.turnToHeading(-90,700,{},false);
-    // resetOdom(true,false,true,false);
-    // chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
-    // chassis.moveToPose(-67,-62,-90,700,{.minSpeed = 80},false);
-
-    // closeClaw(); //pick up 5th matchload
-    // casGoTo(3450);
-    // drivePID(-17 ,100,700);
-    // resetOdom(true,false,true,false);
-    // chassis.moveToPose(-52.5,-30,0,1300,{},false);
-    // drivePIDAsync(10,30,500);
-    // casGoTo(3300);
-    // delay(400);
-    // openClaw(); //score 5th pin
-    // chassis.turnToHeading(0,500,{},false);
-    // drivePID(-28,100,800);
-    // casGoTo(0);
-    // chassis.turnToHeading(-90,700,{},false);
-    // resetOdom(true,false,true,false);
-    // chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
-    // chassis.moveToPose(-67,-62,-90,700,{.minSpeed = 80},false);
-
-    closeClaw(); //pick up first matchload for mid
-    chassis.setPose(-62,-58,chassis.getPose().theta);
-        casGoTo(1500);
-    chassis.moveToPose(-8,-37,-90, 1500, {.forwards = false},false);
-    turnToHeadingSmart(0,700,{},false);
-    resetOdom(false, true, true, false);
-    chassis.moveToPose(-2,2,10,2000,{},false);
+    chassis.moveToPose(-70,61.5,270,1000,{},true);
+    autoClamp(250);
     casGoTo(1500);
-    delay(1600);
-    drivePIDAsync(10,30,500);
-    casGoTo(1000);
-    delay(400);
-    openClaw(); //first score on mid
-    delay(200);
-    chassis.setPose(0,0,chassis.getPose().theta);
-    chassis.moveToPose(-30,-50,30,1600,{.forwards = false}, false);
-    casGoTo(0);
-    chassis.turnToHeading(-90,700,{},false);
-    resetOdom(true,false,true,false);
-    chassis.setPose(-25,chassis.getPose().y, chassis.getPose().theta);
-    chassis.moveToPose(-67,-62,-90,1500,{.minSpeed = 80},false);
-    closeClaw(); //pick up 4th matchload
-    chassis.setPose(-62,-58,chassis.getPose().theta);
-    chassis.moveToPose(-8,-37,-90, 1500, {.forwards = false},false);
-    turnToHeadingSmart(0,700,{},false);
-    resetOdom(false, true, true, false);
-    casGoTo(2400);
-    delay(750);
-    chassis.moveToPose(-2,2,10,2000,{},false);
-    casGoTo(2400);
-    delay(1600);
-    drivePIDAsync(10,30,500);
+    drivePID(-36,100,1200);
     casGoTo(1500);
-    delay(400);
-    openClaw(); //second score mid
+    chassis.turnToHeading(180,600,{},false);
+    resetOdom(false, true, false, true);
+    chassis.moveToPoint(1,4,1600,{.maxSpeed = 90},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(800);
     delay(200);
-    chassis.setPose(0,0,chassis.getPose().theta);
+    openClaw();//score first mid
+    delay(200);
+    chassis.setPose(-1,4,chassis.getPose().theta);
+    chassis.moveToPose(-21,55,165,1600,{.forwards = false},true);
+    delay(400);
     casGoTo(0);
-    chassis.moveToPose(-30,-50,30,1600,{.forwards = false}, false);
-    chassis.turnToHeading(-90,700,{},false);
-    resetOdom(true,false,true,false);
-    chassis.setPose(-25,chassis.getPose().y, chassis.getPose().theta);
-    chassis.moveToPose(-67,-62,-90,1500,{.minSpeed = 80},false);
-    closeClaw(); //pick up 4th matchload
-    chassis.setPose(-62,-58,chassis.getPose().theta);
-    chassis.moveToPose(-8,-37,-90, 1500, {.forwards = false},false);
-    turnToHeadingSmart(0,700,{},false);
-    resetOdom(false, true, true, false);
+    delay(1300);
+    chassis.turnToHeading(270,600,{},false);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-70,61,270,1500,{},true);
+    autoClamp(250);
+    drivePID(-36,100,1200);
+    casGoTo(2200);
+    chassis.turnToHeading(180,600,{},false);
+    resetOdom(false, true, false, true);
+    chassis.moveToPoint(2,4,1800,{.maxSpeed = 90},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(1400);
+    delay(200);
+    openClaw();//score second mid
+    delay(200);
+    chassis.setPose(-1,4,chassis.getPose().theta);
+    chassis.moveToPose(-21,55,165,1600,{.forwards = false},true);
+    delay(400);
+    casGoTo(0);
+    delay(1300);
+    chassis.turnToHeading(270,600,{},false);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-70,61,270,1500,{},true);
+    autoClamp(250);
+    drivePID(-36,100,1200);
+    casGoTo(2700);
+    chassis.turnToHeading(180,600,{},false);
+    resetOdom(false, true, false, true);
+    chassis.moveToPoint(2,4,1600,{.maxSpeed = 90},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(1800);
+    delay(200);
+    openClaw();//score third mid
+    delay(200);
+    chassis.setPose(-1,4,chassis.getPose().theta);
+    chassis.moveToPose(-21,55,165,1600,{.forwards = false},true);
+    delay(400);
+    casGoTo(0);
+    delay(1300);
+    chassis.turnToHeading(270,600,{},false);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-70,60,270,1500,{},true);
+    autoClamp(250);
+    drivePID(-40,100,1200);
     casGoTo(3000);
-    delay(750);
-    chassis.moveToPose(-2,2,10,2300,{.maxSpeed = 70},false);
-    drivePIDAsync(10,30,500);
-    casGoTo(2300);
+    chassis.turnToHeading(180,600,{},false);
+    resetOdom(false, true, false, true);
+    chassis.moveToPoint(2,4,2200,{.maxSpeed = 90},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(2000);
     delay(400);
-    openClaw(); //3rd score mid
+    openClaw();//score fourth mid
     delay(200);
-    chassis.setPose(0,0,chassis.getPose().theta);
-        casGoTo(0);
-    chassis.moveToPose(-30,-50,30,1600,{.forwards = false}, false);
-    casGoTo(0);
-    chassis.turnToHeading(-90,700,{},false);
-    resetOdom(true,false,true,false);
-    chassis.setPose(-25,chassis.getPose().y, chassis.getPose().theta);
-    chassis.moveToPose(-67,-62,-90,1500,{.minSpeed = 80},false);
-    closeClaw(); //pick up 5th matchload
-    chassis.setPose(-62,-58,chassis.getPose().theta);
-    chassis.moveToPose(-8,-37,-90, 1500, {.forwards = false},false);
-    turnToHeadingSmart(0,700,{},false);
-    casGoTo(3200);
-    resetOdom(false, true, true, false);
-    delay(1000);
-    chassis.moveToPose(-2,2,10,2400,{.maxSpeed = 70},false);
-    drivePIDAsync(10,30,500);
-    casGoTo(2800);
+    chassis.setPose(-1,4,chassis.getPose().theta);
+    chassis.moveToPose(-21,55,165,1600,{.forwards = false},true);
     delay(400);
-    openClaw(); //4rd score mid
-    delay(200);
-    chassis.setPose(0,0,chassis.getPose().theta);
-        casGoTo(0);
-    chassis.moveToPose(-30,-50,30,1600,{.forwards = false}, false);
     casGoTo(0);
-    chassis.turnToHeading(-90,700,{},false);
-    resetOdom(true,false,true,false);
-    chassis.setPose(-25,chassis.getPose().y, chassis.getPose().theta);
-    chassis.moveToPose(-67,-62,-90,1500,{.minSpeed = 80},false);
-    closeClaw(); //pick up 6th matchload
-    chassis.setPose(-62,-58,chassis.getPose().theta);
-    chassis.moveToPose(-8,-37,-90, 1500, {.forwards = false},false);
-    turnToHeadingSmart(0,700,{},false);
-    resetOdom(false, true, true, false);
-    casGoTo(3450); 
-    delay(1200);
-    chassis.moveToPose(-2,2,10,2400,{.maxSpeed = 70},false);
-    drivePIDAsync(10,30,500);
-    casGoTo(3450);
-    delay(400);
-    openClaw(); //5rd score mid
+    delay(1300);
+    chassis.turnToHeading(270,600,{},false);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-70,58,270,1500,{},true);
+    autoClamp(250);
     delay(200);
-    chassis.setPose(0,0,chassis.getPose().theta);
-        casGoTo(0);
-    chassis.moveToPose(-30,-50,30,1600,{.forwards = false}, false);
-    casGoTo(0);
-    chassis.turnToHeading(-90,700,{},false);
-    resetOdom(true,false,true,false);
-    chassis.setPose(-25,chassis.getPose().y, chassis.getPose().theta);
-    chassis.moveToPose(-67,-59,-90,1500,{.minSpeed = 80},false);
-    closeClaw(); //pick up 4th matchload
-    casGoTo(1000);
-    drivePID(-35,100,700);
-    resetOdom(true,false,true,false);
-    chassis.moveToPose(-3,-30,40,950,{.minSpeed = 80},false);
-    casGoTo(400);
+    casGoTo(1200);
+    drivePID(-15,100,700);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-49,30,180,1200,{},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(700);
     delay(300);
-    openClaw();
+    openClaw(); //score first matchload
+    delay(300);
+    chassis.turnToHeading(180,300,{},false);
+    drivePID(-28,100,800);
+    casGoTo(0);
+    chassis.turnToHeading(270,600,{},false);
+    resetOdom(false,false,false,true);
+    chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
+    chassis.moveToPose(-70,61.5,270,1000,{},true);
+    autoClamp(250);
+    casGoTo(1900);
+    drivePID(-15,100,700);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-49,30,180,1200,{},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(1200);
+    delay(400);
+    openClaw(); //score 2nd matchload
     delay(200);
+    chassis.turnToHeading(180,300,{},false);
+    drivePID(-28,100,800);
+    casGoTo(0);
+    chassis.turnToHeading(-90,600,{},false);
+    resetOdom(false,false,false,true);
+    chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
+    chassis.moveToPose(-70,61.5,270,1000,{},true);
+    autoClamp(250);
+    casGoTo(2400);
+    drivePID(-15,100,700);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-49,30,180,1800,{.maxSpeed = 70},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(1800);
+    delay(400);
+    openClaw(); //score 3rd matchload
+    delay(200);
+    chassis.turnToHeading(180,300,{},false);
+    drivePID(-28,100,800);
+    casGoTo(0);
+    chassis.turnToHeading(-90,600,{},false);
+    resetOdom(false,false,false,true);
+    chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
+    chassis.moveToPose(-70,61,270,1000,{},true);
+    autoClamp(250);
+    casGoTo(2900);
+    drivePID(-15,100,700);
+    resetOdom(true,false,false,true);
+    chassis.moveToPose(-49,30,180,1800,{.maxSpeed = 70},false);
+    drivePIDAsync(10,50,500);
+    casGoTo(2200);
+    delay(400);
+    openClaw(); //score 4th matchload
+    delay(200);
+    // chassis.turnToHeading(180,300,{},false);
+    // drivePID(-28,100,800);
+    // casGoTo(0);
+    // delay(400);
+    // chassis.turnToHeading(-90,600,{},false);
+    // resetOdom(false,false,false,true);
+    // chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
+    // chassis.moveToPose(-70,61,270,1000,{},true);
+    // autoClamp(250);
+
 }
 
 void left3_4(){
