@@ -67,7 +67,7 @@ void initialize()
             pros::lcd::print(0, "LEM %5.1f %5.1f h%4.0f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
 
             // accumulated IMU rotation (doesn't wrap at 360): 10 turns should read ~3600
-            pros::lcd::print(2, "rot %7.1f raw %7.1f", imu1.get_rotation(), imu1.get_raw_rotation());
+            pros::lcd::print(2, "rot %7.1f raw %7.1f", imu.get_rotation(), imu.get_raw_rotation());
 
             displayRECFSelection();
 
@@ -139,13 +139,28 @@ void opcontrol()
     // Add a small delay to ensure solenoid has time to respond
     pros::delay(100);
 
+    // Locked until L1+R1, then auton for 15s
+    pros::delay(3000);
+    while (!(controller.get_digital(E_CONTROLLER_DIGITAL_L1) && controller.get_digital(E_CONTROLLER_DIGITAL_R1))) pros::delay(20);
+    pros::Task autoTask(autonomous);
+    pros::delay(15000);
+    autoTask.remove();
+    stopDrivePIDAsync();   // background drivePID task would keep fighting the sticks
+    chassis.cancelMotion(); // drop any LemLib motion the killed auton left running
+    left_motors.brake();
+    right_motors.brake();
+
+    // Locked until L2+R2, then driver for 1:45
+    while (!(controller.get_digital(E_CONTROLLER_DIGITAL_L2) && controller.get_digital(E_CONTROLLER_DIGITAL_R2))) pros::delay(20);
+    uint32_t driverStart = pros::millis();
+
     // Main driver control loop
     bool clawOpen = false;
     // true while a casGoTo move (claw lift or R1 return) is running; the motors hold the
     // target on their own, so the manual code below must not brake them
     bool cascadeAuto = false;
     claw.set_value(true);
-    while (true)
+    while (pros::millis() - driverStart < 105000)
     {
         casLTop.set_brake_mode(MOTOR_BRAKE_HOLD);
         casLBottom.set_brake_mode(MOTOR_BRAKE_HOLD);
@@ -256,7 +271,26 @@ void opcontrol()
             casGoTo(0);
             cascadeAuto = true;
         }
+        // Y: back the robot square against a wall first, then press to reset the imu heading from the back sensors
+        if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_Y)){
+            resetOdom(false,true,false,false);
+            controller.rumble(".");
+        }
         // delay to save resources
         pros::delay(25);
     }
+
+    // Time's up: stop everything and coast
+    left_motors.set_brake_mode(MOTOR_BRAKE_COAST);
+    right_motors.set_brake_mode(MOTOR_BRAKE_COAST);
+    casLTop.set_brake_mode(MOTOR_BRAKE_COAST);
+    casLBottom.set_brake_mode(MOTOR_BRAKE_COAST);
+    casRTop.set_brake_mode(MOTOR_BRAKE_COAST);
+    casRBottom.set_brake_mode(MOTOR_BRAKE_COAST);
+    left_motors.brake();
+    right_motors.brake();
+    casLTop.brake();
+    casLBottom.brake();
+    casRTop.brake();
+    casRBottom.brake();
 }

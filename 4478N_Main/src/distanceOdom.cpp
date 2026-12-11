@@ -12,12 +12,13 @@ using namespace lemlib;
 
 // sensor to center along each face (in) -- should match header constants
 double frontOffset = 4;
-double backOffset = 0;
+double backOffset = 3.5; // back sensors sit 3.5 in behind center
 double leftOffset = 6;
 double rightOffset = 6;
 // *EdgeOffsets: along bumper (F/B + = right +x, L/R + = forward +y). Cardinal*sin(d) added to perp distance after perpAlongNormal.
 double frontEdgeOffset = -5;
-double backEdgeOffset = -4;
+double backLeftEdgeOffset = -3.75; // back-left sensor sits 3.75 in left of center
+double backRightEdgeOffset = 3.75; // back-right is the mirror (spacing = 7.5 in)
 double leftEdgeOffset = 1;
 double rightEdgeOffset = -2;
 const double fieldHalfSize = 73.0; // in, center-to-wall distance used in the math below
@@ -150,27 +151,46 @@ void calcFront(){
     }
 }
 
-// back sensor points opposite the heading, so it sees the wall behind the robot
+// both back sensors point opposite the heading, so they see the wall behind the robot.
+// Each gives a wall coordinate; we average them (their equal-and-opposite edge offsets cancel).
 void calcBack(){
     const double boreB = theta + 180.0;
-    const double backReading = mmToInches(backDistancePtr->get()) + backOffset;
+    const double readL = mmToInches(backLeftDistance.get()) + backOffset;
+    const double readR = mmToInches(backRightDistance.get()) + backOffset;
 
-    if(theta >= 45 && theta <= 135){
-        x = -fieldHalfSize + perpAlongNormal(backReading, boreB, 270.0) +
-            edgePerpCorr(boreB, 270.0, theta, backEdgeOffset);
+    // wall coordinate (x or y, depending on heading) seen by one back sensor
+    auto coord = [&](double reading, double edge) {
+        if(theta >= 45 && theta <= 135){
+            return -fieldHalfSize + perpAlongNormal(reading, boreB, 270.0) +
+                   edgePerpCorr(boreB, 270.0, theta, edge);
+        }
+        else if(theta >= 225 && theta <= 315){
+            return fieldHalfSize - perpAlongNormal(reading, boreB, 90.0) -
+                   edgePerpCorr(boreB, 90.0, theta, edge);
+        }
+        else if(theta <= 45 || theta > 315){
+            return -fieldHalfSize + perpAlongNormal(reading, boreB, 180.0) +
+                   edgePerpCorr(boreB, 180.0, theta, edge);
+        }
+        return fieldHalfSize - perpAlongNormal(reading, boreB, 0.0) -
+               edgePerpCorr(boreB, 0.0, theta, edge);
+    };
+    const double v = (coord(readL, backLeftEdgeOffset) + coord(readR, backRightEdgeOffset)) / 2.0;
+
+    if((theta >= 45 && theta <= 135) || (theta >= 225 && theta <= 315)){
+        x = v;
+    } else {
+        y = v;
     }
-    else if(theta >= 225 && theta <= 315){
-        x = fieldHalfSize - perpAlongNormal(backReading, boreB, 90.0) -
-            edgePerpCorr(boreB, 90.0, theta, backEdgeOffset);
-    }
-    else if (theta <= 45 || theta > 315){
-        y = -fieldHalfSize + perpAlongNormal(backReading, boreB, 180.0) +
-            edgePerpCorr(boreB, 180.0, theta, backEdgeOffset);
-    }
-    else if(theta >= 135 && theta <= 225){
-        y = fieldHalfSize - perpAlongNormal(backReading, boreB, 0.0) -
-            edgePerpCorr(boreB, 0.0, theta, backEdgeOffset);
-    }
+}
+
+// Heading error (deg) seen from the back wall, + = robot rotated clockwise from square (LemLib theta goes up).
+// Rotating clockwise swings the back left, so the left sensor reads farther than the right.
+// Add this to the nearest cardinal heading to get the true heading. Only valid when the back faces a wall.
+double backWallHeadingError(){
+    const double spacing = backRightEdgeOffset - backLeftEdgeOffset;
+    const double diff = mmToInches(backLeftDistance.get()) - mmToInches(backRightDistance.get());
+    return std::atan2(diff, spacing) * 180.0 / M_PI;
 }
 
 // call from auton or tester -- bools = which sensors to trust, sets pose from walls
@@ -180,6 +200,14 @@ void resetOdom(bool Front, bool Back, bool Left, bool Right){
     theta = norm360(chassis.getPose().theta);
     x = chassis.getPose().x;
     y = chassis.getPose().y;
+
+    // back to a wall: the two back sensors give the exact heading, so fix theta before any calc uses it.
+    // snap the (slightly drifted) imu heading to the nearest wall angle, then add the angle error from the sensors
+    bool headingFixed = false;
+    if(Back && std::fabs(backWallHeadingError()) < 10){ // >10 deg = bad reading, keep imu heading
+        theta = norm360(std::round(theta / 90.0) * 90.0 + backWallHeadingError());
+        headingFixed = true;
+    }
 
     // each enabled sensor overwrites x or y (whichever wall it faces)
     if(Front){
@@ -195,6 +223,12 @@ void resetOdom(bool Front, bool Back, bool Left, bool Right){
         calcRight();
     }
 
-    // write the corrected position back to LemLib (heading is unchanged, only x/y are corrected)
+    // reset the imu to the true heading too, wait one lemlib update so it doesn't count the jump as a turn
+    if(headingFixed){
+        imu.set_rotation(theta / DualIMU::SCALE);
+        pros::delay(20);
+    }
+
+    // write the corrected position back to LemLib (heading only changes if the back sensors fixed it)
     chassis.setPose(x, y, theta);
 }

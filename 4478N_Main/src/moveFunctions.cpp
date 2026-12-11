@@ -7,6 +7,7 @@
 #include "devices.h"
 #include "vexAuton.h"
 #include "moveFunctions.h"
+#include "distanceOdom.h"
 #include <atomic>
 #include <string>
 #include <iostream>

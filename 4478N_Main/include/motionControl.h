@@ -11,6 +11,7 @@ extern void drivePID(double, double maxSpeedPercent = 100.0, double timeout = 30
 extern void driveProfiled(double inches, double maxSpeedPercent = 100.0, double timeout = 3000);
 extern double profileVelocityRpm(double progressRev, double remainingRev, double maxVelRpm);
 extern void drivePIDAsync(double, double maxSpeedPercent = 100.0, double timeout = 3000);
+extern void stopDrivePIDAsync();
 extern void driveForTime(int, int);
 extern void shimmy(int deg, int timeout = 1000);
 extern void turnToHeadingSmart(float theta, int timeout, lemlib::TurnToHeadingParams params = {}, bool async = true);

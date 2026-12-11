@@ -331,6 +331,13 @@ static void drivePidTaskFn(void* rawArgs) {
     return;
 }
 
+void stopDrivePIDAsync() {
+    drivePidStopRequested = true;
+    for (int i = 0; i < 50 && drivePidRunning; ++i) {
+        pros::delay(10);
+    }
+}
+
 void drivePIDAsync(double fwdVal, double maxSpeedPercent, double timeout) {
     if (drivePidRunning) {
         drivePidStopRequested = true;
