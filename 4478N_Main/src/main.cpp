@@ -144,7 +144,12 @@ void opcontrol()
     while (!(controller.get_digital(E_CONTROLLER_DIGITAL_L1) && controller.get_digital(E_CONTROLLER_DIGITAL_R1))) pros::delay(20);
     pros::Task autoTask(autonomous);
     pros::delay(15000);
-    autoTask.remove();
+    // Only remove the task if it is still running. If the route finished before 15 s, PROS has
+    // already deleted it and remove() on the dead handle corrupts the kernel task list (data abort).
+    {
+        const uint32_t st = autoTask.get_state();
+        if (st != pros::E_TASK_STATE_DELETED && st != pros::E_TASK_STATE_INVALID) autoTask.remove();
+    }
     stopDrivePIDAsync();   // background drivePID task would keep fighting the sticks
     chassis.cancelMotion(); // drop any LemLib motion the killed auton left running
     left_motors.brake();
@@ -294,3 +299,4 @@ void opcontrol()
     casRTop.brake();
     casRBottom.brake();
 }
+

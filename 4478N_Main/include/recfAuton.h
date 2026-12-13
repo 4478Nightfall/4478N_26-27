@@ -16,5 +16,6 @@ extern void elimsLeft();
 extern void elimsRightCup();
 extern void elimsLeftCup();
 extern void left3_4Alliance();
+extern void right3_4Alliance();
 
 #endif

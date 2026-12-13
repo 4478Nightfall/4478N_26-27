@@ -46,7 +46,7 @@ private:
     pros::Imu* imu2;
 
 public:
-    static constexpr double SCALE = 3600.0 / 3589.3; // 10-turn test on the raw average: 3589.3 (1 run)
+    static constexpr double SCALE = 3600.0 / 3588.85; // 10-turn test on the raw average: 3589.3, 3588.4 -> avg 3588.85
     DualIMU(pros::Imu* imu1, pros::Imu* imu2);
     double get_raw_rotation() const; // unscaled average, for the 10-turn test
 

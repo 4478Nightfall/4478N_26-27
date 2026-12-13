@@ -151,12 +151,26 @@ void calcFront(){
     }
 }
 
+// the back sensors are read once per reset as an average, so calcBack and the heading use the same numbers
+static double backLIn = 0, backRIn = 0;
+static void sampleBack(){
+    const int n = 10;
+    double l = 0, r = 0;
+    for(int i = 0; i < n; i++){
+        l += backLeftDistance.get();
+        r += backRightDistance.get();
+        pros::delay(20);
+    }
+    backLIn = mmToInches(l / n);
+    backRIn = mmToInches(r / n);
+}
+
 // both back sensors point opposite the heading, so they see the wall behind the robot.
 // Each gives a wall coordinate; we average them (their equal-and-opposite edge offsets cancel).
 void calcBack(){
     const double boreB = theta + 180.0;
-    const double readL = mmToInches(backLeftDistance.get()) + backOffset;
-    const double readR = mmToInches(backRightDistance.get()) + backOffset;
+    const double readL = backLIn + backOffset;
+    const double readR = backRIn + backOffset;
 
     // wall coordinate (x or y, depending on heading) seen by one back sensor
     auto coord = [&](double reading, double edge) {
@@ -189,7 +203,7 @@ void calcBack(){
 // Add this to the nearest cardinal heading to get the true heading. Only valid when the back faces a wall.
 double backWallHeadingError(){
     const double spacing = backRightEdgeOffset - backLeftEdgeOffset;
-    const double diff = mmToInches(backLeftDistance.get()) - mmToInches(backRightDistance.get());
+    const double diff = backLIn - backRIn;
     return std::atan2(diff, spacing) * 180.0 / M_PI;
 }
 
@@ -204,9 +218,13 @@ void resetOdom(bool Front, bool Back, bool Left, bool Right){
     // back to a wall: the two back sensors give the exact heading, so fix theta before any calc uses it.
     // snap the (slightly drifted) imu heading to the nearest wall angle, then add the angle error from the sensors
     bool headingFixed = false;
-    if(Back && std::fabs(backWallHeadingError()) < 10){ // >10 deg = bad reading, keep imu heading
-        theta = norm360(std::round(theta / 90.0) * 90.0 + backWallHeadingError());
-        headingFixed = true;
+    if(Back){
+        sampleBack(); // average 10 readings (~0.2 s), the robot should be still
+        const double err = backWallHeadingError();
+        if(std::fabs(err) < 10){ // >10 deg = bad reading, keep imu heading
+            theta = norm360(std::round(theta / 90.0) * 90.0 + err);
+            headingFixed = true;
+        }
     }
 
     // each enabled sensor overwrites x or y (whichever wall it faces)

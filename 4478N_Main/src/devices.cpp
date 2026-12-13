@@ -188,8 +188,8 @@ pros::MotorGroup right_motors({3, 5}, pros::MotorGearset::blue);
 pros::MotorGroup left_motors({-7, -8}, pros::MotorGearset::blue);
 pros::Motor casLTop(2, pros::MotorGearset::green);
 pros::Motor casLBottom(-1, pros::MotorGearset::green);
-pros::Motor casRTop(-9, pros::MotorGearset::green);
-pros::Motor casRBottom(10, pros::MotorGearset::green);
+pros::Motor casRTop(-10, pros::MotorGearset::green);
+pros::Motor casRBottom(9, pros::MotorGearset::green);
 
 int casDownVal = 10;
 int casUpVal = 3450; // top limit (degrees) for casLTop
@@ -201,7 +201,7 @@ pros::adi::Port claw('E', E_ADI_DIGITAL_OUT);
 pros::Rotation autonSelector(18);
 pros::Imu imu1(15);
 pros::Imu imu2(14);
-DualIMU imu(&imu1, &imu2); // combined imu object, this is what LemLib uses
+DualIMU imu(&imu1, &imu2); // combined imu object, this is  what LemLib uses
 
 pros::Distance frontDistanceSensor(17);
 

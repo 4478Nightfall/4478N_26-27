@@ -136,7 +136,7 @@ void autoClamp(int dist){
     // closes whether the sensor tripped or the motion just finished/timed out
     closeClaw();
     delay(200);
-    drivePID(-4,100,300);
+    drivePID(-4,100,100);
 }
 void closeClaw() { 
     claw.set_value(true);
