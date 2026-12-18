@@ -38,16 +38,16 @@ void skillsNew(){
     chassis.turnToHeading(270,600,{},false);
     resetOdom(false,false,false,true);
     chassis.setPose(-46,chassis.getPose().y, chassis.getPose().theta);
-    chassis.moveToPose(-70,61.5,270,1000,{.maxSpeed = 90},true);
+    chassis.moveToPose(-70,61,270,1000,{.maxSpeed = 90},true);
     autoClamp(200);
     casGoTo(1500);
     drivePID(-38,100,1200);
     casGoTo(1500);
     chassis.turnToHeading(0,600,{},false);
     resetOdom(true, false, true,false);
-    chassis.moveToPoint(-10,12,1000,{.forwards = false, .maxSpeed = 90},false);
+    chassis.moveToPoint(-12,12,800,{.forwards = false, .maxSpeed = 90},false);
     chassis.turnToHeading(135,400,{},false);
-    chassis.moveToPoint(-6,6,700,{.maxSpeed = 90},false);
+    chassis.moveToPoint(-7,6,900,{.maxSpeed = 90},false);
     drivePIDAsync(10,50,500);
     toggleSlow(1100);
     delay(200);
@@ -60,16 +60,16 @@ void skillsNew(){
     delay(1300);
     chassis.turnToHeading(270,600,{},false);
     resetOdom(true,false,false,true);
-    chassis.moveToPose(-70,61,270,1500,{.maxSpeed = 90},true);
+    chassis.moveToPose(-70,61.5,270,1500,{.maxSpeed = 90},true);
     autoClamp(200);
     drivePID(-38,100,1200);
     casGoTo(2200);
     chassis.turnToHeading(180,600,{},false);
     resetOdom(false, true, false, true);
-    chassis.moveToPoint(-6,6,2000,{.maxSpeed = 90},false);
-    drivePIDAsync(10,50,500);
-    casGoTo(1700);
-    delay(200);
+    chassis.moveToPoint(-9,9,2100,{.maxSpeed = 80},false);
+    drivePIDAsync(10,30,500);
+    toggleSlow(1400);
+    delay(400);
     openClaw();//score second mid
     delay(200);
     chassis.setPose(-1,4,chassis.getPose().theta);
@@ -85,10 +85,10 @@ void skillsNew(){
     casGoTo(2700);
     chassis.turnToHeading(180,600,{},false);
     resetOdom(false, true, false, true);
-    chassis.moveToPoint(-6, 6,2000,{.maxSpeed = 90},false);
-    drivePIDAsync(10,50,500);
-    casGoTo(2100);
-    delay(200);
+    chassis.moveToPoint(-9,9,2100,{.maxSpeed = 80},false);
+    drivePIDAsync(10,30,500);
+    toggleSlow(1800);
+    delay(400);
     openClaw();//score third mid
     delay(200);
     chassis.setPose(-1,4,chassis.getPose().theta);
@@ -104,9 +104,9 @@ void skillsNew(){
     casGoTo(3000);
     chassis.turnToHeading(180,600,{},false);
     resetOdom(false, true, false, true);
-    chassis.moveToPoint(-6,6.5,2000,{.maxSpeed = 90},false);
-    drivePIDAsync(10,50,500);
-    casGoTo(2600);
+    chassis.moveToPoint(-9,9,2100,{.maxSpeed = 80},false);
+    drivePIDAsync(10,30,500);
+    toggleSlow(2400);
     delay(400);
     openClaw();//score fourth mid
     delay(200);
