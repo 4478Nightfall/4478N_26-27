@@ -41,7 +41,7 @@ void skillsNew(){
     chassis.moveToPose(-70,61,270,1000,{.maxSpeed = 90},true);
     autoClamp(200);
     casGoTo(1500);
-    drivePID(-38,100,1200);
+    drivePID(-36,100,1200);
     casGoTo(1500);
     chassis.turnToHeading(0,600,{},false);
     resetOdom(true, false, true,false);
@@ -104,7 +104,7 @@ void skillsNew(){
     casGoTo(3000);
     chassis.turnToHeading(180,600,{},false);
     resetOdom(false, true, false, true);
-    chassis.moveToPoint(-9,9,2100,{.maxSpeed = 80},false);
+    chassis.moveToPoint(-8,8,2100,{.maxSpeed = 80},false);
     drivePIDAsync(10,30,500);
     toggleSlow(2400);
     delay(400);
@@ -274,7 +274,7 @@ void left3_4Alliance(){
     casGoTo(900);
     drivePID(-11,100,300);
     resetOdom(true,false,false,true);
-    chassis.moveToPose(-53,30,180,1200,{},false);
+    chassis.moveToPose(-53,29,180,1300,{},false);
     drivePIDAsync(10,50,500);
     casGoTo(750);
     delay(200);
@@ -291,7 +291,7 @@ void left3_4Alliance(){
     toggleSlow(1500);
     drivePID(-11,100,300);
     resetOdom(true,false,false,true);
-    chassis.moveToPose(-53,30,180,1300,{},false);
+    chassis.moveToPose(-53,30,180,1200,{},false);
     drivePIDAsync(10,50,500);
     casGoTo(1100);
     delay(200);
@@ -365,7 +365,7 @@ void leftToggle(){
     chassis.moveToPose(-57.5,23,180,700,{.lead = 0.4, .minSpeed = 80, .earlyExitRange = 10},false);
     chassis.moveToPose(-57.5,0,180,800,{.minSpeed = 100},false);
     chassis.turnToHeading(90,600);
-    drivePID(-10,100,300);
+    drivePID(-20,100,500);
     drivePIDAsync(-10,50,500);
     dropSlow(1100);
 
