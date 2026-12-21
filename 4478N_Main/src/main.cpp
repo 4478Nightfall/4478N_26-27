@@ -69,7 +69,7 @@ void initialize()
             // accumulated IMU rotation (doesn't wrap at 360): 10 turns should read ~3600
             pros::lcd::print(2, "rot %7.1f raw %7.1f", imu.get_rotation(), imu.get_raw_rotation());
 
-            displayRECFSelection();
+            displayVEXSelection();
 
             // pros::lcd::print(6, "dist rst: opctl B/Dpad/Y");
             // pros::lcd::print(7, "raw in, obj sz");
@@ -117,7 +117,7 @@ void autonomous()
     right_motors.set_brake_mode(MOTOR_BRAKE_COAST);
     claw.set_value(true);
 
-    runRecfAuton(); // run the route picked on the selector dial
+    runVexAuton(); // run the route picked on the selector dial
     // PIDtuning();
 }
 
@@ -136,28 +136,8 @@ void autonomous()
  */
 void opcontrol()
 {
-    // Add a small delay to ensure solenoid has time to respond
+        // Add a small delay to ensure solenoid has time to respond
     pros::delay(100);
-
-    // Locked until L1+R1, then auton for 15s
-    pros::delay(3000);
-    while (!(controller.get_digital(E_CONTROLLER_DIGITAL_L1) && controller.get_digital(E_CONTROLLER_DIGITAL_R1))) pros::delay(20);
-    pros::Task autoTask(autonomous);
-    pros::delay(15000);
-    // Only remove the task if it is still running. If the route finished before 15 s, PROS has
-    // already deleted it and remove() on the dead handle corrupts the kernel task list (data abort).
-    {
-        const uint32_t st = autoTask.get_state();
-        if (st != pros::E_TASK_STATE_DELETED && st != pros::E_TASK_STATE_INVALID) autoTask.remove();
-    }
-    stopDrivePIDAsync();   // background drivePID task would keep fighting the sticks
-    chassis.cancelMotion(); // drop any LemLib motion the killed auton left running
-    left_motors.brake();
-    right_motors.brake();
-
-    // Locked until L2+R2, then driver for 1:45
-    while (!(controller.get_digital(E_CONTROLLER_DIGITAL_L2) && controller.get_digital(E_CONTROLLER_DIGITAL_R2))) pros::delay(20);
-    uint32_t driverStart = pros::millis();
 
     // Main driver control loop
     bool clawOpen = false;
@@ -165,7 +145,7 @@ void opcontrol()
     // target on their own, so the manual code below must not brake them
     bool cascadeAuto = false;
     claw.set_value(true);
-    while (pros::millis() - driverStart < 105000)
+    while (true)
     {
         casLTop.set_brake_mode(MOTOR_BRAKE_HOLD);
         casLBottom.set_brake_mode(MOTOR_BRAKE_HOLD);
@@ -276,27 +256,8 @@ void opcontrol()
             casGoTo(0);
             cascadeAuto = true;
         }
-        // Y: back the robot square against a wall first, then press to reset the imu heading from the back sensors
-        if (controller.get_digital_new_press(E_CONTROLLER_DIGITAL_Y)){
-            resetOdom(false,true,false,false);
-            controller.rumble(".");
-        }
         // delay to save resources
         pros::delay(25);
     }
-
-    // Time's up: stop everything and coast
-    left_motors.set_brake_mode(MOTOR_BRAKE_COAST);
-    right_motors.set_brake_mode(MOTOR_BRAKE_COAST);
-    casLTop.set_brake_mode(MOTOR_BRAKE_COAST);
-    casLBottom.set_brake_mode(MOTOR_BRAKE_COAST);
-    casRTop.set_brake_mode(MOTOR_BRAKE_COAST);
-    casRBottom.set_brake_mode(MOTOR_BRAKE_COAST);
-    left_motors.brake();
-    right_motors.brake();
-    casLTop.brake();
-    casLBottom.brake();
-    casRTop.brake();
-    casRBottom.brake();
 }
 
